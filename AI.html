@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScienceX AI Chatbot</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="AI.css">
+
+</head>
+
+<body>
+
+  <!-- Stars background -->
+  <div class="stars" id="stars"></div>
+
+  <div class="chat-wrapper">
+    <div class="chat-header">
+      <div class="logo">🔭</div>
+      <div class="header-text">
+        <h1>ScienceX AI Assistant</h1>
+        <p><span class="status-dot"></span>Online · Ready to answer</p>
+      </div>
+    </div>
+
+    <div class="chat-box">
+      <div class="messages" id="messages">
+        <div class="msg ai">
+          <div class="avatar ai">🤖</div>
+          <div class="bubble">
+            Hello! I'm the ScienceX AI Assistant I can help you explore physics, chemistry, biology, astronomy, and more. Ask me anything about <strong>science</strong>!
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick topic chips -->
+      <div class="chips" id="chips">
+        <span class="chip" onclick="askChip('What is a black hole?')">🕳️BlackHole</span>
+        <span class="chip" onclick="askChip('How does DNA work?')">🧬DNA</span>
+        <span class="chip" onclick="askChip('Why is the sky blue?')">🌤️BlueSky</span>
+        <span class="chip" onclick="askChip('Explain the theory of relativity')">⚡Relativity</span>
+        <span class="chip" onclick="askChip('How did the universe form?')">🌌TheUniverse</span>
+      </div>
+
+      <div class="input-area">
+        <textarea id="input" placeholder="Ask your science question..." rows="1" onkeydown="handleKey(event)"
+          oninput="autoResize(this)"></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+      </div>
+    </div>
+
+    <div class="footer">ScienceX AI · Your interactive science learning assistant</div>
+  </div>
+
+  <script src="AI.js" defer></script>
+</body>
+
+</html>

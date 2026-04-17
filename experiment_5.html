@@ -1,0 +1,265 @@
+<head>
+    <meta charset="UTF-8">
+    <title>ScienceX - Ohm Lab</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style_exp_5.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <nav class="navbar navbar-dark bg-dark px-4">
+        <span class="navbar-brand">⚡ ScienceX</span>
+        <div>
+            <button class="btn btn-outline-light btn-sm">Lab</button>
+            <button class="btn btn-outline-warning btn-sm">Challenge</button>
+        </div>
+    </nav>
+
+    <h2 class="text-center mt-3">Ohm’s Law Virtual Lab</h2>
+
+    <!-- ===== MAIN LAYOUT ===== -->
+    <div class="container-fluid mt-4">
+        <div class="row">
+
+            <!-- ===== LEFT: CONTROL PANEL ===== -->
+            <div class="col-md-3">
+                <div class="card shadow p-3">
+
+                    <h5 class="text-center">⚙️ Controls</h5>
+
+                    <label>Voltage (V)</label>
+                    <input type="range" min="1" max="20" step="0.1" id="voltage" class="form-range">
+                    <input type="number" id="voltageInput" class="form-control mb-2">
+
+                    <label>Resistance (Ω)</label>
+                    <input type="range" min="1" max="20" step="0.1" id="resistance" class="form-range">
+                    <input type="number" id="resistanceInput" class="form-control mb-3">
+
+                    <hr>
+
+                    <h6>📊 Real-time Data</h6>
+                    <p>Current: <strong><span id="current">0</span> A</strong></p>
+
+                </div>
+            </div>
+
+            <!-- ===== CENTER: SIMULATION ===== -->
+            <div class="col-md-6 text-center">
+                <div class="card shadow p-3">
+
+                    <h5>🔌 Circuit Simulation</h5>
+
+                    <svg width="500" height="220" viewBox="0 0 500 220">
+
+                        <!-- Wires -->
+                        <line x1="50" y1="110" x2="150" y2="110" stroke="#333" stroke-width="4" />
+                        <line x1="350" y1="110" x2="450" y2="110" stroke="#333" stroke-width="4" />
+                        <line x1="50" y1="110" x2="50" y2="170" stroke="#333" stroke-width="4" />
+                        <line x1="450" y1="110" x2="450" y2="170" stroke="#333" stroke-width="4" />
+                        <line x1="50" y1="170" x2="450" y2="170" stroke="#333" stroke-width="4" />
+
+                        <!-- Battery -->
+                        <line x1="150" y1="90" x2="150" y2="130" stroke="#000" stroke-width="6" />
+                        <line x1="170" y1="100" x2="170" y2="120" stroke="#000" stroke-width="3" />
+                        <text x="140" y="80" font-size="14">Battery</text>
+
+                        <!-- Resistor -->
+                        <rect x="200" y="95" width="80" height="30" fill="#ddd" stroke="#333" stroke-width="2" />
+                        <text x="215" y="85" font-size="14">Resistor</text>
+
+                        <!-- Bulb -->
+                        <circle id="bulbGlow" cx="330" cy="110" r="30" fill="yellow" opacity="0.2" />
+                        <circle cx="330" cy="110" r="20" fill="#fff" stroke="#333" stroke-width="3" />
+                        <text x="305" y="80" font-size="14">Bulb</text>
+
+                    </svg>
+
+                </div>
+
+                <div class="card shadow p-3" style="background-color: #5f5f5f;">
+                    <h5 style="color: #fefefe;">🔌 Circuit Simulation</h5>
+                    <style>
+                        #sim-container {
+                            position: relative;
+                            margin-top: 2rem;
+                        }
+                        #bulb {
+                            position: absolute;
+                            left: 34%;
+                            top: -45%;
+                            font-size: 60px;
+                            transition: all 0.05s ease; /* Fast transition for the burn */
+                            user-select: none;
+                            filter: grayscale(100%);
+                        }
+                    </style>
+                    <div id="sim-container">
+                        <div id="bulb">💡</div>
+                        <img src="/assets/download5.png" alt="circuits"/>
+                    </div>
+                </div>
+
+                <!-- ===== GRAPH PLACEHOLDER ===== -->
+                <div class="card shadow p-3 mt-3">
+                    <h5>📈 Graph</h5>
+
+                    <div class="graph-switch">
+                        <button id="btnV" class="active">V → I</button>
+                        <button id="btnR">R → I</button>
+                    </div>
+
+                    <div class="graph-container">
+                        <canvas id="graphV" class="graph active"></canvas>
+                        <canvas id="graphR" class="graph"></canvas>
+                    </div>
+
+                    <p id="explain"></p>
+                </div>
+
+                <button onclick="openCurriculum()">📘 View Curriculum</button>
+
+                <div id="curriculumModal" class="modal">
+                    <div class="modal-content">
+
+                        <span class="close-btn">&times;</span>
+
+                        <h2>📘 Curriculum Comparison</h2>
+
+                        <div class="curriculum-tabs">
+                            <button onclick="showCurriculum('cam')"
+                                class="btn btn-sm btn-outline-primary">Cambridge</button>
+                            <button onclick="showCurriculum('vn')"
+                                class="btn btn-sm btn-outline-success">Vietnam</button>
+                        </div>
+
+                        <!-- CAMBRIDGE -->
+                        <div id="cam" class="curriculum-section" style="display:none;">
+
+                            <h3>Overview</h3>
+                            <p>
+                                Students explore Ohm’s Law through experiments, observation,
+                                and inquiry-based learning approaches.
+                            </p>
+
+                            <h3>Learning Objectives</h3>
+                            <div class="strength-box">
+                                <div class="strength-item">✔ Understand voltage, current, and resistance relationship
+                                </div>
+                                <div class="strength-item">✔ Interpret experimental data logically</div>
+                                <div class="strength-item">✔ Develop analytical thinking skills</div>
+                            </div>
+
+                            <h3>Strengths</h3>
+                            <div class="strength-box">
+                                <div class="strength-item">✔ Strong focus on hands-on experiments</div>
+                                <div class="strength-item">✔ Encourages independent thinking</div>
+                                <div class="strength-item">✔ Promotes discussion and inquiry</div>
+                                <div class="strength-item">✔ Connects theory with real-world situations</div>
+                            </div>
+
+                            <h3>Real-Life Application</h3>
+                            <p>
+                                Students can relate electrical concepts to daily devices
+                                such as light bulbs, chargers, and household circuits.
+                            </p>
+
+                        </div>
+
+                        <!-- VIETNAM -->
+                        <div id="vn" class="curriculum-section" style="display:none;">
+
+                            <h3>Tổng Quan</h3>
+                            <p>
+                                Học sinh học định luật Ôm chủ yếu thông qua lý thuyết
+                                và giải bài tập theo cấu trúc rõ ràng.
+                            </p>
+
+                            <h3>Mục Tiêu</h3>
+                            <div class="strength-box">
+                                <div class="strength-item">✔ Nắm vững công thức I = V / R</div>
+                                <div class="strength-item">✔ Giải thành thạo bài tập tính toán</div>
+                                <div class="strength-item">✔ Chuẩn bị cho các kỳ thi học thuật</div>
+                            </div>
+
+                            <h3>Điểm Mạnh</h3>
+                            <div class="strength-box">
+                                <div class="strength-item">✔ Nền tảng lý thuyết rất chắc</div>
+                                <div class="strength-item">✔ Kỹ năng giải bài tập tốt</div>
+                                <div class="strength-item">✔ Hệ thống kiến thức logic, chặt chẽ</div>
+                                <div class="strength-item">✔ Phù hợp thi cử</div>
+                            </div>
+
+                            <h3>Ứng Dụng Thực Tế</h3>
+                            <p>
+                                Giúp học sinh áp dụng công thức để tính toán trong
+                                các bài toán điện dân dụng và kỹ thuật cơ bản.
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== RIGHT: CHALLENGE PANEL ===== -->
+            <div class="col-md-3">
+                <div class="card shadow p-3">
+
+                    <h5 class="text-center">🎯 Challenge</h5>
+
+                    <p>Target Current:
+                        <strong><span id="targetCurrent">0</span> A</strong>
+                    </p>
+
+                    <button class="btn btn-primary w-100 mb-2" onclick="submitAnswer()">
+                        Submit
+                    </button>
+
+                    <p id="gameMessage" class="text-center fw-bold"></p>
+
+                    <hr>
+
+                    <p>🏆 Score: <span id="score">0</span></p>
+                    <p>📈 Level: <span id="level">1</span></p>
+
+                </div>
+                <button id="openAI" class="ask-ai-btn">
+                    🤖 Ask AI
+                </button>
+
+                <div id="aiPopup" class="ai-popup">
+
+                    <div class="ai-popup-content">
+
+                        <button id="closeAI" class="close-ai">✖</button>
+
+                        <iframe src="AI.html" class="ai-frame"></iframe>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <section id="platformAdvantage">
+            <button id="closePlatform">✖</button>
+            <div class="platform-inner">
+                <h2>🔍 Our Platform’s Advantage</h2>
+                <p>
+                    We combine Cambridge’s experimental mindset with Vietnam’s strong
+                    theoretical foundation to create a powerful hybrid learning experience.
+                </p>
+            </div>
+        </section>
+        <button id="showAgain" style="display:none;">
+            🔄 Platform Advantage</button>
+
+        <!-- ===== SCRIPT ===== -->
+        <script src="script_exp_5.js" defer></script>
+
+</body>
+
+</html>

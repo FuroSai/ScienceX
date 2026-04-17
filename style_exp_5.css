@@ -1,0 +1,327 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #eef2f3, #dfe9f3);
+    text-align: center;
+    padding: 40px;
+}
+
+.circuit-container {
+    margin: 30px auto;
+    max-width: 520px;
+}
+
+#bulbGlow {
+    transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+/* Card & Box */
+.card, .info-box {
+    background: white;
+    border-radius: 16px;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 25px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+.box {
+    background: white;
+    width: 400px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Text */
+h1 {
+    color: #2c3e50;
+}
+
+.value {
+    font-weight: bold;
+    color: #2980b9;
+}
+
+/* Input */
+input[type=range] {
+    width: 100%;
+}
+
+/* Button */
+button {
+    margin-top: 15px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #27ae60;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    background: #219150;
+}
+
+
+
+/* Curriculum Button */
+.curriculum-btn {
+    background-color: #2c7be5;
+}
+
+.curriculum-btn:hover {
+    background-color: #1a5fd1;
+}
+
+/* ========================= */
+/* POPUP STYLE */
+/* ========================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background: white;
+    width: 65%;
+    max-width: 800px;
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 14px;
+    position: relative;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: fadeIn 0.3s ease;
+}
+
+.close-btn {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: red;
+}
+
+/* Tabs */
+.curriculum-tabs {
+    margin: 20px 0;
+}
+
+.curriculum-tabs button {
+    background: #2c7be5;
+    margin-right: 10px;
+}
+
+.curriculum-tabs button:hover {
+    background: #1a5fd1;
+}
+
+/* Strength Box */
+.strength-box {
+    background: #f5f7fa;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.strength-item {
+    margin: 6px 0;
+    text-align: left;
+}
+
+#platformAdvantage {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+    transform: translateY(100%);
+    transition: transform 0.6s cubic-bezier(.17, .67, .83, .67);
+    z-index: 999;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.3);
+}
+
+
+.platform-inner {
+    max-width: 900px;
+    margin: auto;
+}
+
+#closePlatform {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 18px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#closePlatform:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+
+
+#platformAdvantage.show {
+    transform: translateY(0);
+}
+
+#showAgain {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #2a5298;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+#showAgain:hover {
+    background: #1e3c72;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.game-card {
+    border-radius: 20px;
+    background: linear-gradient(145deg, #ffffff, #eef3ff);
+    transition: 0.3s;
+}
+
+.game-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+
+.graph-switch {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+.graph-switch button {
+    padding: 6px 16px;
+    border: none;
+    border-radius: 20px;
+    background: #ddd;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.graph-switch button.active {
+    background: #007bff;
+    color: white;
+}
+
+/* ===== Graph animation ===== */
+.graph-container {
+    position: relative;
+    height: 300px;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.graph {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: translateX(20px);
+    transition: all 0.4s ease;
+    pointer-events: none;
+}
+
+.graph.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+.ask-ai-btn {
+    background: #1f8f4e;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    z-index: 9999;
+    position: relative;
+}
+
+.ai-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    inset: 0;
+}
+
+.ai-popup-content {
+    width: 900px;
+    height: 650px;
+    background: #0b1220;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+}
+
+.ai-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.close-ai {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #ff4d4d;
+    border: none;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
